@@ -1,0 +1,17 @@
+LÍDER AUDIO PROCESSOR — PAQUETE DE COMPILACIÓN EN LA NUBE
+
+Este paquete contiene una interfaz preliminar y un flujo GitHub Actions que puede
+compilar una aplicación Windows x64 autocontenida.
+
+IMPORTANTE: el programa generado NO es todavía un procesador de audio funcional
+ni debe usarse para transmitir. Esta versión solo muestra controles y detecta
+dispositivos. Faltan la captura simultánea de música y micrófono, mezcla real,
+Ducking funcional, DSP de radiodifusión, salida VB-CABLE y pruebas de estabilidad.
+
+Para compilar en GitHub:
+1. Crear un repositorio vacío en GitHub.
+2. Subir el contenido de la carpeta LiderAudioProcessor al repositorio.
+3. Abrir la pestaña Actions y ejecutar "Build Windows app".
+4. Descargar el artefacto "Lider-Audio-Processor-Windows-x64".
+
+La compilación no convierte las funciones pendientes en funciones terminadas.
