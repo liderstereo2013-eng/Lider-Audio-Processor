@@ -1,0 +1,29 @@
+
+name: Compilar Lider Audio Processor
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Descargar proyecto
+        uses: actions/checkout@v4
+
+      - name: Instalar .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Compilar aplicación
+        run: dotnet publish LiderAudioProcessor/LiderAudioProcessor.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+
+      - name: Guardar aplicación compilada
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lider-Audio-Processor-Windows
+          path: LiderAudioProcessor/bin/Release/net8.0-windows/win-x64/publish/
